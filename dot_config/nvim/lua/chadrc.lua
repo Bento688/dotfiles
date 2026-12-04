@@ -11,7 +11,7 @@ local L_ZOOM = 150
 -- separators
 local separator_style = "block"
 local sep_icons = {
-  default = { left = "", right = "" },
+  default = { left = "", right = "" },
   round = { left = "", right = "" },
   block = { left = "█", right = "█" },
   arrow = { left = "", right = "" },
@@ -348,7 +348,7 @@ M.ui = {
 
         local current_mode = "%#St_" .. modes[m][2] .. "Mode#  " .. mode_text
         local mode_sep1 = "%#St_" .. modes[m][2] .. "ModeSep#" .. sep_r
-        return current_mode .. mode_sep1 .. "%#ST_EmptySpace#" .. sep_l
+        return current_mode .. mode_sep1 .. "%#ST_EmptySpace#" .. sep_r
       end,
     },
   },
