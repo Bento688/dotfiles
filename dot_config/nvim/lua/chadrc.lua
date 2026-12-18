@@ -285,11 +285,10 @@ M.ui = {
         end
 
         local start_idx = math.max(1, #processed_parts - keep_depth + 1)
-        local short_path = table.concat(processed_parts, "/", start_idx, #processed_parts)
-
-        if start_idx > 1 then
-          short_path = "…/" .. short_path
+        for i = 1, start_idx - 1 do
+          processed_parts[i] = vim.fn.strcharpart(processed_parts[i], 0, 1)
         end
+        local short_path = table.concat(processed_parts, "/")
 
         local filename = parts[#parts]
         local icon = "󰈚"
