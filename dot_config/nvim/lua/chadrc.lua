@@ -25,18 +25,19 @@ local modes = {
   ["no"] = { "NORMAL (no)", "Normal" },
   ["nov"] = { "NORMAL (nov)", "Normal" },
   ["noV"] = { "NORMAL (noV)", "Normal" },
-  ["noCTRL-V"] = { "NORMAL", "Normal" },
+  ["no\22"] = { "NORMAL", "Normal" },
   ["niI"] = { "NORMAL i", "Normal" },
   ["niR"] = { "NORMAL r", "Normal" },
   ["niV"] = { "NORMAL v", "Normal" },
-  ["nt"] = { "NTERMINAL", "NTerminal" },
-  ["ntT"] = { "NTERMINAL (ntT)", "NTerminal" },
+  ["nt"] = { "NTERMINAL", "NTerminal", "NT" },
+  ["ntT"] = { "NTERMINAL (ntT)", "NTerminal", "NT" },
 
   ["v"] = { "VISUAL", "Visual" },
   ["vs"] = { "V-CHAR (Ctrl O)", "Visual" },
-  ["V"] = { "V-LINE", "Visual" },
-  ["Vs"] = { "V-LINE", "Visual" },
-  ["\22"] = { "V-BLOCK", "Visual" },
+  ["V"] = { "V-LINE", "Visual", "VL" },
+  ["Vs"] = { "V-LINE", "Visual", "VL" },
+  ["\22"] = { "V-BLOCK", "Visual", "VB" },
+  ["\22s"] = { "V-BLOCK", "Visual", "VB" },
 
   ["i"] = { "INSERT", "Insert" },
   ["ic"] = { "INSERT", "Insert" },
@@ -47,22 +48,22 @@ local modes = {
   ["R"] = { "REPLACE", "Replace" },
   ["Rc"] = { "REPLACE (Rc)", "Replace" },
   ["Rx"] = { "REPLACEa (Rx)", "Replace" },
-  ["Rv"] = { "V-REPLACE", "Replace" },
-  ["Rvc"] = { "V-REPLACE (Rvc)", "Replace" },
-  ["Rvx"] = { "V-REPLACE (Rvx)", "Replace" },
+  ["Rv"] = { "V-REPLACE", "Replace", "VR" },
+  ["Rvc"] = { "V-REPLACE (Rvc)", "Replace", "VR" },
+  ["Rvx"] = { "V-REPLACE (Rvx)", "Replace", "VR" },
 
   ["s"] = { "SELECT", "Select" },
-  ["S"] = { "S-LINE", "Select" },
-  [" "] = { "S-BLOCK", "Select" },
+  ["S"] = { "S-LINE", "Select", "SL" },
+  ["\19"] = { "S-BLOCK", "Select", "SB" },
   ["c"] = { "COMMAND", "Command" },
   ["cv"] = { "COMMAND", "Command" },
   ["ce"] = { "COMMAND", "Command" },
   ["cr"] = { "COMMAND", "Command" },
   ["r"] = { "PROMPT", "Confirm" },
   ["rm"] = { "MORE", "Confirm" },
-  ["r?"] = { "CONFIRM", "Confirm" },
-  ["x"] = { "CONFIRM", "Confirm" },
-  ["!"] = { "SHELL", "Terminal" },
+  ["r?"] = { "CONFIRM", "Confirm", "?" },
+  ["x"] = { "CONFIRM", "Confirm", "?" },
+  ["!"] = { "SHELL", "Terminal", "SH" },
 }
 
 M.base46 = {
@@ -314,12 +315,29 @@ M.ui = {
         local removed = (git_status.removed and git_status.removed ~= 0) and ("  " .. git_status.removed) or ""
         local branch = git_status.head
 
+        local num_cols = vim.o.columns
         local max_length = 30
-        if #branch > max_length then
-          branch = string.sub(branch, 1, max_length - 1) .. "…"
+        if num_cols < L_ZOOM then
+          max_length = num_cols < XXL_ZOOM and 12 or 22
+          if vim.fn.strchars(branch) > max_length then
+            branch = branch:gsub("([^/-]+)([/-])", function(part, separator)
+              return vim.fn.strcharpart(part, 0, 1) .. separator
+            end)
+          end
         end
 
-        local branch_name = " " .. branch
+        if num_cols < XXL_ZOOM and vim.fn.strchars(branch) > max_length then
+          local prefix, last = branch:match("^(.*[/-])([^/-]+)$")
+          if prefix then
+            branch = prefix .. vim.fn.strcharpart(last, 0, 1)
+          end
+        end
+
+        if vim.fn.strchars(branch) > max_length then
+          branch = vim.fn.strcharpart(branch, 0, max_length - 1) .. "…"
+        end
+
+        local branch_name = " " .. branch:gsub("%%", "%%%%")
 
         local git_modules = " " .. branch_name .. added .. changed .. removed
 
@@ -332,22 +350,16 @@ M.ui = {
           return ""
         end
 
-        local m = vim.api.nvim_get_mode().mode
-        local num_cols = vim.o.columns
-
-        local mode_text = ""
-
-        if num_cols < XXL_ZOOM then
-          -- shorten the mode name
-          mode_text = modes[m][1]
-          -- mode_text = modes[m][1]:sub(1, 1)
-        else
-          mode_text = modes[m][1]
+        local mode = modes[vim.api.nvim_get_mode().mode] or modes.n
+        local mode_text = mode[1]
+        if vim.o.columns < XXL_ZOOM then
+          mode_text = mode[3] or mode_text:sub(1, 1)
         end
 
-        local current_mode = "%#St_" .. modes[m][2] .. "Mode#  " .. mode_text
-        local mode_sep1 = "%#St_" .. modes[m][2] .. "ModeSep#" .. sep_r
-        return current_mode .. mode_sep1 .. "%#ST_EmptySpace#" .. sep_r
+        local current_mode = "%#St_" .. mode[2] .. "Mode#  " .. mode_text
+        local mode_sep1 = "%#St_" .. mode[2] .. "ModeSep#" .. sep_r
+        -- Keep the mode visible if the rest of the statusline overflows.
+        return current_mode .. mode_sep1 .. "%#ST_EmptySpace#" .. sep_r .. "%<"
       end,
     },
   },

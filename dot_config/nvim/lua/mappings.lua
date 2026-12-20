@@ -76,9 +76,16 @@ map("n", "zh", "15zh", { desc = "Scroll Left 15 Characters" })
 
 map("n", "gd", require("telescope.builtin").lsp_definitions, { desc = "[G]o to [D]efinition" })
 
+-- Fuzzy grep like the `fdf` shell function: rg lists every non-empty line, Telescope filters them fuzzily.
+map("n", "<leader>fg", function()
+  require("telescope.builtin").grep_string { search = "", prompt_title = "Fuzzy Grep" }
+end, { desc = "telescope fuzzy grep" })
+
 map("n", "<leader>p", function()
   vim.lsp.buf.format { async = true }
 end, { desc = "Format Document" })
+
+map("n", "<leader>mm", "<cmd>Telescope marks<CR>", { desc = "Telescope Marks" })
 
 -- LSPsaga
 -- hover
