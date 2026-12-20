@@ -1,0 +1,207 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+//
+// Sections marked "nvim:" mirror ~/.config/nvim
+{
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "right"
+  },
+{{ with dig "localPreferences" "zedSSHConnections" (list) . }}  "ssh_connections": {{ . | toPrettyJson | indent 2 | trim }},
+{{ end }}  "window_title_format": "${projectName}${separator}${fileName}",
+  "markdown_preview": {
+    "font_family": "Atkinson Hyperlegible"
+  },
+  "always_treat_brackets_as_autoclosed": true,
+  "tabs": {
+    "git_status": true,
+    "file_icons": true
+  },
+  "project_panel": {
+    "dock": "left",
+    // nvim: nvim-tree filters.git_ignored = true
+    "hide_gitignore": true,
+  },
+  "ui_font_family": "Atkinson Hyperlegible",
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "vim": {
+    "highlight_on_yank_duration": 200,
+    "use_smartcase_find": true,
+    "toggle_relative_line_numbers": true,
+    "cursor_shape": {
+      "insert": "block",
+    },
+  },
+  "icon_theme": "Material Icon Theme",
+  "vim_mode": true,
+  "ui_font_size": 20.0,
+  "buffer_font_size": 18.0,
+  "buffer_font_features": {
+    "calt": false,
+  },
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Everforest Dark Hard (blur) - Personal",
+  },
+  "minimum_contrast_for_highlights": 10,
+  // nvim: o.relativenumber + o.number
+  "relative_line_numbers": "enabled",
+  // nvim: o.scrolloff = 12, o.sidescrolloff = 10
+  "vertical_scroll_margin": 12,
+  "horizontal_scroll_margin": 10,
+  // nvim: o.wrap = false, o.tabstop/shiftwidth = 2, expandtab
+  "soft_wrap": "none",
+  "tab_size": 2,
+  "hard_tabs": false,
+  // nvim: cursorlineopt = "number"
+  "current_line_highlight": "gutter",
+  // nvim: tabufline disabled, no winbar, no scrollbar
+  "tab_bar": { "show": false },
+  "toolbar": { "breadcrumbs": true, "quick_actions": false },
+  "scrollbar": { "show": "never" },
+  // nvim: rainbow-delimiters.nvim, which-key (timeoutlen = 400)
+  "colorize_brackets": true,
+  "which_key": { "enabled": true, "delay_ms": 400 },
+  // nvim: format_on_save = nil
+  "format_on_save": "off",
+
+  // nvim: :Rfinder
+  "command_aliases": {
+    "Rfinder": "editor::RevealInFileManager",
+  },
+
+  // Zed has no built-in server for these. Everything else (ts, css, go, rust, c,
+  // yaml, bash, tailwind, python) is built in.
+  "auto_install_extensions": {
+    "html": true,
+    "lua": true,
+    "java": true,
+    "php": true,
+    "csharp": true,
+    "dockerfile": true,
+    "marksman": true,
+  },
+
+  "languages": {
+    // nvim: wrap = false everywhere (Zed wraps these by default)
+    "Markdown": { "soft_wrap": "none" },
+    "Plain Text": { "soft_wrap": "none" },
+
+    // nvim: pyright + conform (isort, black)
+    "Python": {
+      "language_servers": [
+        "pyright",
+        "!basedpyright",
+        "!ruff",
+        "!ty",
+        "!pyrefly",
+        "!pylsp",
+        "...",
+      ],
+      "code_actions_on_format": { "source.organizeImports.ruff": false },
+      "formatter": [
+        {
+          "external": {
+            "command": {{ printf "%s/.local/share/nvim/mason/bin/isort" .chezmoi.homeDir | toJson }},
+            "arguments": ["--stdout", "--filename", "{buffer_path}", "-"],
+          },
+        },
+        {
+          "external": {
+            "command": {{ printf "%s/.local/share/nvim/mason/bin/black" .chezmoi.homeDir | toJson }},
+            "arguments": ["--stdin-filename", "{buffer_path}", "--quiet", "-"],
+          },
+        },
+      ],
+    },
+    // nvim: conform (stylua)
+    "Lua": {
+      "formatter": {
+        "external": {
+          "command": {{ printf "%s/.local/share/nvim/mason/bin/stylua" .chezmoi.homeDir | toJson }},
+          "arguments": [
+            "--search-parent-directories",
+            "--stdin-filepath",
+            "{buffer_path}",
+            "-",
+          ],
+        },
+      },
+    },
+    // nvim: conform (goimports, gofmt)
+    "Go": {
+      "formatter": {
+        "external": {
+          "command": {{ printf "%s/.local/share/nvim/mason/bin/goimports" .chezmoi.homeDir | toJson }},
+        },
+      },
+    },
+    // nvim: conform (google-java-format)
+    "Java": {
+      "formatter": {
+        "external": {
+          "command": {{ printf "%s/.local/share/nvim/mason/bin/google-java-format" .chezmoi.homeDir | toJson }},
+          "arguments": ["-"],
+        },
+      },
+    },
+    // nvim: intelephense (Zed defaults to phpactor)
+    "PHP": {
+      "language_servers": [
+        "intelephense",
+        "!phpactor",
+        "!phptools",
+        "!phpantom",
+        "...",
+      ],
+    },
+    // nvim: csharp_ls (Zed defaults to roslyn)
+    "C#": {
+      "language_servers": ["csharp-ls", "!roslyn", "!omnisharp", "..."],
+    },
+  },
+
+  "lsp": {
+    "pyright": {
+      "settings": {
+        "python": {
+          "analysis": {
+            "autoSearchPaths": true,
+            "useLibraryCodeForTypes": true,
+            "diagnosticMode": "workspace",
+          },
+        },
+      },
+    },
+    "intelephense": {
+      "settings": {
+        "intelephense": {
+          "telemetry": { "enabled": false },
+          "files": { "maxSize": 5000000 },
+        },
+      },
+    },
+    "jdtls": {
+      "settings": {
+        "java_home": "/Library/Java/JavaVirtualMachines/temurin-25.jdk/Contents/Home",
+      },
+    },
+  },
+}

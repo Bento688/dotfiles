@@ -1,0 +1,460 @@
+{
+  "editor.fontSize": 18,
+  "editor.cursorBlinking": "blink",
+  "lldb.suppressUpdateNotifications": true,
+  "workbench.iconTheme": "vscode-great-icons",
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "editor.fontFamily": "MesloLGS NF",
+  "terminal.integrated.fontFamily": "MesloLGS NF",
+  "githubPullRequests.createOnPublishBranch": "never",
+  "liveServer.settings.donotShowInfoMsg": true,
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false,
+    "javascript": false,
+  },
+  "editor.formatOnSave": true,
+  "workbench.startupEditor": "none",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  // === Enable auto imports for JS/TS ===
+  "javascript.suggest.autoImports": true,
+  "typescript.suggest.autoImports": true,
+
+  // === Show suggestions as you type ===
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": false,
+    "strings": true,
+  },
+
+  // === Accept suggestions on Enter ===
+  "editor.acceptSuggestionOnEnter": "on",
+
+  // === Improve completions for React/JSX ===
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "javascript.preferences.importModuleSpecifier": "non-relative",
+  "liveServer.settings.fullReload": true,
+  "python.defaultInterpreterPath": {{ printf "%s/miniconda3/envs/lerobot" .chezmoi.homeDir | toJson }},
+  "workbench.colorTheme": "Everforest Complete Dark Hard",
+  "editor.guides.bracketPairsHorizontal": false,
+  "breadcrumbs.enabled": false,
+  "editor.minimap.enabled": false,
+
+  // =======================
+  // LANGUAGE SUPPORTS
+  // =======================
+
+  // === support for GO programming language ===
+  "[go]": {
+    "editor.defaultFormatter": "golang.go",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit",
+    },
+  },
+
+  // === support for C programming language ===
+  "[c]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools",
+    "editor.formatOnSave": true,
+  },
+
+  // === support for c++ ===
+  "[cpp]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools",
+    "editor.formatOnSave": true,
+  },
+
+  // === support for python ===
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnType": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "explicit",
+      "source.organizeImports": "explicit", // This relies on isort to organize imports automatically
+    },
+  },
+  "black-formatter.args": [
+    // Recommended: Extend the max line length to match common modern standards (default is 88)
+    "--line-length=100",
+  ],
+  "isort.args": [
+    // Recommended: Tell isort to play nicely with Black's formatting rules
+    "--profile=black",
+  ],
+
+  // === js support ===
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+
+  // === ts support ===
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+
+  // === Java support (Extension Pack for Java is already installed) ===
+  "[java]": {
+    "editor.defaultFormatter": "redhat.java",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit",
+    },
+  },
+
+  // ======================================
+  // CUSTOM STATUS BAR COLORS FOR VIM MODES
+  // ======================================
+
+  "custom-ui-style.stylesheet": {
+    // Theme-aware Vim mode badge. Prefix matching also covers multi-cursor modes.
+    // The colors are VS Code theme tokens, so they update when the active theme changes.
+    ".statusbar-item-label[aria-label^=\"-- NORMAL --\"]": "--vim-mode-accent: var(--vscode-charts-blue, var(--vscode-focusBorder));",
+    ".statusbar-item-label[aria-label^=\"-- INSERT --\"]": "--vim-mode-accent: var(--vscode-charts-green, var(--vscode-focusBorder));",
+    ".statusbar-item-label[aria-label^=\"-- REPLACE --\"]": "--vim-mode-accent: var(--vscode-charts-red, var(--vscode-errorForeground));",
+    ".statusbar-item-label[aria-label^=\"-- VISUAL\"]": "--vim-mode-accent: var(--vscode-charts-purple, var(--vscode-focusBorder));",
+
+    // Pseudo-modes, command-line input, and transient Vim warnings.
+    ".statusbar-item-label[aria-label^=\"-- SURROUND INPUT --\"], .statusbar-item-label[aria-label^=\"-- EASYMOTION\"], .statusbar-item-label[aria-label^=':'], .statusbar-item-label[aria-label^='Already at ']": "--vim-mode-accent: var(--vscode-charts-yellow, var(--vscode-editorWarning-foreground));",
+
+    // Shared presentation: one solid theme-derived surface, without a second
+    // bottom accent layer that can make the badge look partially obstructed.
+    ".statusbar-item-label:is([aria-label^=\"-- NORMAL --\"], [aria-label^=\"-- INSERT --\"], [aria-label^=\"-- REPLACE --\"], [aria-label^=\"-- VISUAL\"], [aria-label^=\"-- SURROUND INPUT --\"], [aria-label^=\"-- EASYMOTION\"], [aria-label^=':'], [aria-label^='Already at '])": "background-color: var(--vim-mode-accent) !important; color: var(--vscode-statusBarItem-prominentForeground, var(--vscode-foreground)) !important; box-shadow: none !important; border-radius: 3px !important; font-weight: 600 !important; padding-inline: 8px !important; transition: background-color 80ms ease, color 80ms ease !important;",
+  },
+
+  // =========================================================
+  // VIM — mirrored from ~/.config/nvim
+  // =========================================================
+  "vim.leader": "<space>",
+  "vim.useCtrlKeys": true,
+  "vim.useSystemClipboard": true,
+  "vim.visualstar": true,
+  "vim.hlsearch": true,
+  "vim.incsearch": true,
+  "vim.highlightedyank.enable": true,
+  "vim.surround": true,
+  "vim.showcmd": true,
+  "vim.cursorStylePerMode.normal": "block",
+  "vim.cursorStylePerMode.insert": "block",
+  "vim.cursorStylePerMode.replace": "underline",
+  "vim.cursorStylePerMode.visual": "block",
+  "vim.cursorStylePerMode.visualline": "block",
+  "vim.cursorStylePerMode.visualblock": "block",
+  "vim.handleKeys": {
+    "<C-b>": true,
+    "<C-c>": true,
+    "<C-d>": true,
+    "<C-e>": true,
+    "<C-h>": true,
+    "<C-i>": true,
+    "<C-j>": true,
+    "<C-k>": true,
+    "<C-l>": true,
+    "<C-o>": true,
+    "<C-s>": true,
+    "<C-u>": true,
+  },
+
+  // Neovim options: relativenumber, nowrap, scrolloff=12, semantic folds.
+  "editor.lineNumbers": "relative",
+  "editor.wordWrap": "off",
+  "editor.cursorSurroundingLines": 12,
+  "editor.foldingStrategy": "auto",
+  "editor.showFoldingControls": "always",
+
+  // NORMAL MODE
+  "vim.normalModeKeyBindingsNonRecursive": [
+    // NvChad buffer navigation.
+    { "before": ["<tab>"], "commands": ["workbench.action.nextEditor"] },
+    { "before": ["<S-tab>"], "commands": ["workbench.action.previousEditor"] },
+    {
+      "before": ["<leader>", "b"],
+      "commands": ["workbench.action.files.newUntitledFile"],
+    },
+    {
+      "before": ["<leader>", "x"],
+      "commands": ["workbench.action.closeActiveEditor"],
+    },
+
+    // Splits: create a real split, then use the same focus keys as Neovim.
+    {
+      "before": ["<leader>", "v"],
+      "commands": ["workbench.action.splitEditorRight"],
+    },
+    {
+      "before": ["<leader>", "s"],
+      "commands": ["workbench.action.splitEditorDown"],
+    },
+    { "before": ["<C-h>"], "commands": ["workbench.action.focusLeftGroup"] },
+    { "before": ["<C-j>"], "commands": ["workbench.action.focusBelowGroup"] },
+    { "before": ["<C-k>"], "commands": ["workbench.action.focusAboveGroup"] },
+    { "before": ["<C-l>"], "commands": ["workbench.action.focusRightGroup"] },
+    {
+      "before": ["<leader>", "h"],
+      "commands": ["workbench.action.focusLeftGroup"],
+    },
+    {
+      "before": ["<leader>", "j"],
+      "commands": ["workbench.action.focusBelowGroup"],
+    },
+    {
+      "before": ["<leader>", "k"],
+      "commands": ["workbench.action.focusAboveGroup"],
+    },
+    {
+      "before": ["<leader>", "l"],
+      "commands": ["workbench.action.focusRightGroup"],
+    },
+    { "before": ["<up>"], "commands": ["workbench.action.increaseViewHeight"] },
+    {
+      "before": ["<down>"],
+      "commands": ["workbench.action.decreaseViewHeight"],
+    },
+    {
+      "before": ["<left>"],
+      "commands": ["workbench.action.decreaseViewWidth"],
+    },
+    {
+      "before": ["<right>"],
+      "commands": ["workbench.action.increaseViewWidth"],
+    },
+
+    // Explorer / terminal equivalents.
+    {
+      "before": ["<C-n>"],
+      "commands": ["workbench.action.toggleSidebarVisibility"],
+    },
+    { "before": ["<leader>", "e"], "commands": ["workbench.view.explorer"] },
+    {
+      "before": ["<leader>", "p", "t"],
+      "commands": ["workbench.action.terminal.focus"],
+    },
+    {
+      "before": ["<A-i>"],
+      "commands": ["workbench.action.terminal.toggleTerminal"],
+    },
+
+    // NvChad general mappings.
+    { "before": ["<Esc>"], "commands": [":nohlsearch"] },
+    { "before": ["<C-s>"], "commands": ["workbench.action.files.save"] },
+    { "before": ["<C-c>"], "after": ["g", "g", "V", "G", "y"] },
+    { "before": ["<leader>", "/"], "commands": ["editor.action.commentLine"] },
+    {
+      "before": ["<leader>", "c", "h"],
+      "commands": ["workbench.action.openGlobalKeybindings"],
+    },
+
+    // Scroll and jump-list behavior, including Neovim's recentering.
+    { "before": ["<C-u>"], "after": ["<C-u>", "z", "z"] },
+    { "before": ["<C-d>"], "after": ["<C-d>", "z", "z"] },
+    { "before": ["<C-o>"], "after": ["<C-o>", "z", "z"] },
+    { "before": ["<C-i>"], "after": ["<C-i>", "z", "z"] },
+    { "before": ["z", "l"], "after": ["1", "5", "z", "l"] },
+    { "before": ["z", "h"], "after": ["1", "5", "z", "h"] },
+
+    // Telescope equivalents.
+    {
+      "before": ["<leader>", "f", "f"],
+      "commands": ["workbench.action.quickOpen"],
+    },
+    {
+      "before": ["<leader>", "f", "a"],
+      "commands": ["workbench.action.quickOpen"],
+    },
+    {
+      "before": ["<leader>", "f", "w"],
+      "commands": ["workbench.action.findInFiles"],
+    },
+    {
+      "before": ["<leader>", "f", "b"],
+      "commands": ["workbench.action.showAllEditors"],
+    },
+    {
+      "before": ["<leader>", "f", "o"],
+      "commands": ["workbench.action.openRecent"],
+    },
+    { "before": ["<leader>", "f", "z"], "commands": ["actions.find"] },
+    { "before": ["<leader>", "g", "t"], "commands": ["workbench.view.scm"] },
+    {
+      "before": ["<leader>", "t", "h"],
+      "commands": ["workbench.action.selectTheme"],
+    },
+
+    // LSP / diagnostics.
+    { "before": ["K"], "commands": ["editor.action.showHover"] },
+    { "before": ["g", "p"], "commands": ["editor.action.peekDefinition"] },
+    { "before": ["g", "r"], "commands": ["editor.action.goToReferences"] },
+    { "before": ["g", "l"], "commands": ["editor.action.showHover"] },
+    { "before": ["g", "y"], "commands": ["editor.action.goToTypeDefinition"] },
+    {
+      "before": ["<leader>", "c", "a"],
+      "commands": ["editor.action.quickFix"],
+    },
+    { "before": ["<leader>", "r", "n"], "commands": ["editor.action.rename"] },
+    { "before": ["[", "d"], "commands": ["editor.action.marker.prev"] },
+    { "before": ["]", "d"], "commands": ["editor.action.marker.next"] },
+    { "before": ["<leader>", "o", "l"], "commands": ["outline.focus"] },
+    {
+      "before": ["<leader>", "d", "s"],
+      "commands": ["workbench.actions.view.problems"],
+    },
+    {
+      "before": ["<leader>", "p"],
+      "commands": ["editor.action.formatDocument"],
+    },
+    {
+      "before": ["<leader>", "f", "m"],
+      "commands": ["editor.action.formatDocument"],
+    },
+
+    // Git / LazyGit.
+    { "before": ["<leader>", "g", "d"], "commands": ["git.openChange"] },
+    { "before": ["<leader>", "g", "D"], "commands": ["git.openChange"] },
+    {
+      "before": ["<leader>", "g", "b"],
+      "commands": ["git.blame.toggleEditorDecoration"],
+    },
+    {
+      "before": ["<leader>", "g", "g"],
+      "commands": [
+        "workbench.action.terminal.focus",
+        {
+          "command": "workbench.action.terminal.sendSequence",
+          "args": { "text": "lazygit\r" },
+        },
+      ],
+    },
+
+    // DAP equivalents.
+    {
+      "before": ["<leader>", "d", "b"],
+      "commands": ["editor.debug.action.toggleBreakpoint"],
+    },
+    {
+      "before": ["<leader>", "d", "c"],
+      "commands": ["workbench.action.debug.start"],
+    },
+    {
+      "before": ["<leader>", "d", "o"],
+      "commands": ["workbench.action.debug.stepOver"],
+    },
+    {
+      "before": ["<leader>", "d", "i"],
+      "commands": ["workbench.action.debug.stepInto"],
+    },
+    {
+      "before": ["<leader>", "d", "O"],
+      "commands": ["workbench.action.debug.stepOut"],
+    },
+    { "before": ["<leader>", "d", "u"], "commands": ["workbench.view.debug"] },
+    {
+      "before": ["<leader>", "d", "r"],
+      "commands": ["workbench.debug.action.focusRepl"],
+    },
+    {
+      "before": ["<leader>", "d", "t"],
+      "commands": ["workbench.action.debug.stop"],
+    },
+    {
+      "before": ["<leader>", "d", "e"],
+      "commands": ["editor.debug.action.selectionToRepl"],
+    },
+
+    // Language/plugin conveniences that have native VS Code equivalents.
+    { "before": [",", "v"], "commands": ["python.setInterpreter"] },
+    {
+      "before": ["<leader>", "m", "p"],
+      "commands": ["markdown.showPreviewToSide"],
+    },
+
+    // Existing folding workflow retained.
+    { "before": ["<leader>", ","], "commands": ["editor.foldLevel1"] },
+    { "before": ["<leader>", "."], "commands": ["editor.unfoldAll"] },
+  ],
+
+  // VISUAL MODE
+  "vim.visualModeKeyBindingsNonRecursive": [
+    { "before": ["<"], "commands": ["editor.action.outdentLines"] },
+    { "before": [">"], "commands": ["editor.action.indentLines"] },
+    { "before": ["J"], "commands": ["editor.action.moveLinesDownAction"] },
+    { "before": ["K"], "commands": ["editor.action.moveLinesUpAction"] },
+    { "before": ["<leader>", "c"], "commands": ["editor.action.commentLine"] },
+    { "before": ["<leader>", "/"], "commands": ["editor.action.commentLine"] },
+    {
+      "before": ["<leader>", "c", "a"],
+      "commands": ["editor.action.quickFix"],
+    },
+    {
+      "before": ["<leader>", "f", "m"],
+      "commands": ["editor.action.formatSelection"],
+    },
+    { "before": ["<leader>", "p"], "after": ["\"", "_", "d", "P"] },
+    {
+      "before": ["<leader>", "d", "e"],
+      "commands": ["editor.debug.action.selectionToRepl"],
+    },
+  ],
+
+  // INSERT MODE
+  "vim.insertModeKeyBindingsNonRecursive": [
+    { "before": ["j", "j"], "after": ["<Esc>"] },
+    { "before": ["j", "k"], "after": ["<Esc>"] },
+    { "before": ["<C-b>"], "after": ["<Esc>", "^", "i"] },
+    { "before": ["<C-e>"], "after": ["<End>"] },
+    { "before": ["<C-h>"], "after": ["<Left>"] },
+    { "before": ["<C-l>"], "after": ["<Right>"] },
+    { "before": ["<C-j>"], "after": ["<Down>"] },
+    { "before": ["<C-k>"], "after": ["<Up>"] },
+  ],
+  "makefile.configureOnOpen": true,
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "name": "One Dark italic",
+        "scope": [
+          "comment",
+          "entity.other.attribute-name",
+          "keyword",
+          "markup.underline.link",
+          "storage.modifier",
+          "storage.type",
+          "string.url",
+          "variable.language.super",
+          "variable.language.this",
+        ],
+        "settings": {
+          "fontStyle": "italic",
+        },
+      },
+      {
+        "name": "One Dark italic reset",
+        "scope": [
+          "keyword.operator",
+          "keyword.other.type",
+          "storage.modifier.import",
+          "storage.modifier.package",
+          "storage.type.built-in",
+          "storage.type.function.arrow",
+          "storage.type.generic",
+          "storage.type.java",
+          "storage.type.primitive",
+        ],
+        "settings": {
+          "fontStyle": "",
+        },
+      },
+    ],
+  },
+  "python.analysis.typeCheckingMode": "standard",
+  "editor.accessibilitySupport": "on",
+  "accessibility.signals.chatUserActionRequired": {
+    "sound": "off",
+  },
+  "accessibility.signalOptions.volume": 0,
+  "terminal.integrated.fontSize": 16,
+  "redhat.telemetry.enabled": true,
+  "claudeCode.preferredLocation": "panel",
+}

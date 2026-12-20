@@ -1,0 +1,273 @@
+// Zed keymap — mirrors ~/.config/nvim (NvChad + lua/mappings.lua)
+// Leader = space
+[
+  // ===========================================================
+  // NORMAL MODE
+  // ===========================================================
+  {
+    "context": "Editor && vim_mode == normal && !menu",
+    "bindings": {
+      // --- panes / splits ---
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "shift-h": "pane::ActivatePreviousItem",
+      "shift-l": "pane::ActivateNextItem",
+      "space h": "workspace::ActivatePaneLeft",
+      "space j": "workspace::ActivatePaneDown",
+      "space k": "workspace::ActivatePaneUp",
+      "space l": "workspace::ActivatePaneRight",
+      "space v": "pane::SplitRight",
+      "space s": "pane::SplitDown",
+      // arrows resize splits
+      "up": ["workspace::SendKeystrokes", "ctrl-w + ctrl-w + ctrl-w + ctrl-w +"],
+      "down": ["workspace::SendKeystrokes", "ctrl-w - ctrl-w - ctrl-w - ctrl-w -"],
+      "left": ["workspace::SendKeystrokes", "ctrl-w < ctrl-w < ctrl-w < ctrl-w <"],
+      "right": ["workspace::SendKeystrokes", "ctrl-w > ctrl-w > ctrl-w > ctrl-w >"],
+
+      // --- file tree (nvim-tree) ---
+      "ctrl-n": "workspace::ToggleLeftDock",
+      "space f r": "pane::RevealInProjectPanel",
+
+      // --- telescope ---
+      "space f f": "file_finder::Toggle",
+      "space f a": "file_finder::Toggle",
+      "space f w": "pane::DeploySearch",
+      "space f b": "tab_switcher::ToggleAll",
+      "space f z": "buffer_search::Deploy",
+      "space t h": "theme_selector::Toggle",
+      "space c h": "zed::OpenKeymap",
+
+      // --- LSP / lspsaga ---
+      "space c a": "editor::ToggleCodeActions",
+      "space r n": "editor::Rename",
+      "space o l": "outline::Toggle",
+      "space d s": "diagnostics::Deploy",
+      "g r": "editor::FindAllReferences",
+      "g l": "editor::Hover",
+
+      // --- format ---
+      "space p": "editor::Format",
+      "space f m": "editor::Format",
+
+      // --- comment ---
+      "space /": ["editor::ToggleComments", { "advance_downwards": false, "comment_empty_lines": false }],
+
+      // --- copy file:line ---
+      "space c p": "editor::CopyFileLocation",
+
+      // --- git ---
+      "space g d": "editor::ExpandAllDiffHunks",
+      "space g D": "git::Diff",
+      "space g b": "git::Blame",
+      "space g t": "git_panel::ToggleFocus",
+      "space g g": ["task::Spawn", { "task_name": "lazygit", "reveal_target": "center" }],
+
+      // --- debugger (nvim-dap) ---
+      "space d b": "editor::ToggleBreakpoint",
+      "space d c": "debugger::Continue",
+      "space d o": "debugger::StepOver",
+      "space d i": "debugger::StepInto",
+      "space d O": "debugger::StepOut",
+      "space d u": "debug_panel::ToggleFocus",
+      "space d t": "debugger::Stop",
+
+      // --- AI (claudecode.nvim / opencode.nvim) ---
+      "space a c": "agent::ToggleFocus",
+      "space a n": "agent::NewThread",
+
+      // --- markdown preview ---
+      "space m p": "markdown::OpenPreviewToTheSide",
+
+      // --- terminal ---
+      "alt-i": "terminal_panel::Toggle",
+
+      // --- scroll ---
+      "ctrl-u": ["workspace::SendKeystrokes", "ctrl-u z z"],
+      "ctrl-d": ["workspace::SendKeystrokes", "ctrl-d z z"],
+      "z l": ["workspace::SendKeystrokes", "1 5 z l"],
+      "z h": ["workspace::SendKeystrokes", "1 5 z h"]
+    }
+  },
+
+  // ===========================================================
+  // NORMAL + VISUAL
+  // ===========================================================
+  {
+    // nvim: o.whichwrap:append "<>[]hl"
+    "context": "VimControl && !menu",
+    "bindings": {
+      "h": "vim::WrappingLeft",
+      "l": "vim::WrappingRight"
+    }
+  },
+
+  // ===========================================================
+  // VISUAL MODE
+  // ===========================================================
+  {
+    "context": "Editor && vim_mode == visual && !menu",
+    "bindings": {
+      // stay in visual mode while indenting
+      "<": ["workspace::SendKeystrokes", "< g v"],
+      ">": ["workspace::SendKeystrokes", "> g v"],
+      // move selected lines
+      "shift-j": "editor::MoveLineDown",
+      "shift-k": "editor::MoveLineUp",
+      // comment
+      "space /": ["editor::ToggleComments", { "advance_downwards": false, "comment_empty_lines": false }],
+      "space c": ["editor::ToggleComments", { "advance_downwards": false, "comment_empty_lines": false }],
+      // format selection
+      "space f m": "editor::FormatSelections",
+      // code action
+      "space c a": "editor::ToggleCodeActions",
+      // copy file:range
+      "space c p": "editor::CopyFileLocation",
+      // void paste: replace selection without overwriting the register
+      "space p": ["workspace::SendKeystrokes", "\" _ d shift-p"],
+      // surround selection (nvim-surround: S)
+      "shift-s": "vim::PushAddSurrounds",
+      // send selection to the agent
+      "space a s": "agent::AddSelectionToThread"
+    }
+  },
+
+  // ===========================================================
+  // INSERT MODE
+  // ===========================================================
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      "j j": "vim::NormalBefore",
+      "j k": "vim::NormalBefore"
+    }
+  },
+  {
+    // NvChad insert-mode motions
+    "context": "Editor && vim_mode == insert && !menu",
+    "bindings": {
+      "ctrl-b": ["workspace::SendKeystrokes", "escape ^ i"],
+      "ctrl-e": ["editor::MoveToEndOfLine", { "stop_at_soft_wraps": false }],
+      "ctrl-h": "editor::MoveLeft",
+      "ctrl-l": "editor::MoveRight",
+      "ctrl-j": "editor::MoveDown",
+      "ctrl-k": "editor::MoveUp"
+    }
+  },
+
+  // ===========================================================
+  // SAVE (NvChad: <C-s> in normal mode)
+  // ===========================================================
+  {
+    "context": "Editor && vim_mode == normal && !menu",
+    "bindings": {
+      "ctrl-s": "workspace::Save"
+    }
+  },
+
+  // ===========================================================
+  // PROJECT PANEL / DOCKS
+  // ===========================================================
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      // nvim-tree file operations
+      "space": "project_panel::OpenPermanent",
+      "a": "project_panel::NewFile",
+      "shift-a": "project_panel::NewDirectory",
+      "d": ["project_panel::Delete", { "skip_prompt": false }],
+      "shift-d": ["project_panel::Trash", { "skip_prompt": false }],
+      "r": "project_panel::Rename",
+      "c": "project_panel::Copy",
+      "g y": "workspace::CopyPath",
+      "x": "project_panel::Cut",
+      "p": "project_panel::Paste",
+      "shift-w": "project_panel::CollapseAllEntries",
+      "shift-e": "project_panel::ExpandSelectedEntryAndChildren",
+      "shift-p": "project_panel::SelectParent",
+      "o": "project_panel::OpenPermanent",
+      "ctrl-v": "project_panel::OpenSplitVertical",
+      "ctrl-x": "project_panel::OpenSplitHorizontal",
+      "q": "project_panel::ToggleFocus",
+      // Zed has no nvim-tree live filter; search project files instead.
+      "f": "file_finder::Toggle",
+      "shift-s": "file_finder::Toggle",
+      // nvim-tree: `s` reveals in Finder
+      "s": "project_panel::RevealInFileManager",
+      "ctrl-n": "workspace::ToggleLeftDock"
+    }
+  },
+  {
+    // move from a dock (project panel, terminal, agent) back to the editor panes
+    "context": "Dock",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight"
+    }
+  },
+  {
+    "context": "Dock && not_editing && !Editor && !Terminal",
+    "bindings": {
+      "space h": "workspace::ActivatePaneLeft",
+      "space j": "workspace::ActivatePaneDown",
+      "space k": "workspace::ActivatePaneUp",
+      "space l": "workspace::ActivatePaneRight"
+    }
+  },
+  {
+    "context": "EmptyPane || SharedScreen",
+    "bindings": {
+      "space f f": "file_finder::Toggle",
+      "space f w": "pane::DeploySearch"
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-cmd-o": "projects::OpenRecent"
+    }
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "alt-cmd-o": "projects::OpenRecent"
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "alt-cmd-o": [
+        "projects::OpenRemote",
+        {
+          "from_existing_connection": false
+        }
+      ]
+    }
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "ctrl-cmd-o": [
+        "projects::OpenRemote",
+        {
+          "from_existing_connection": false
+        }
+      ]
+    }
+  },
+  {
+    "context": "(Workspace && not_editing) || (vim_mode == normal)",
+    "bindings": {
+      "space f o": "projects::OpenRecent"
+    }
+  },
+  {
+    "context": "Editor && vim_mode == normal && !menu",
+    "bindings": {
+      "space e": "project_panel::ToggleFocus"
+    }
+  }
+]

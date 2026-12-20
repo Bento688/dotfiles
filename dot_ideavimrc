@@ -1,0 +1,196 @@
+" =========================================================
+" ~/.ideavimrc
+" IdeaVim equivalents of ~/.config/nvim mappings
+" =========================================================
+
+let mapleader = " "
+
+" =========================================================
+" INSERT MODE
+" =========================================================
+
+inoremap jj <Esc>
+inoremap jk <Esc>
+inoremap <C-b> <Esc>^i
+inoremap <C-e> <End>
+inoremap <C-h> <Left>
+inoremap <C-l> <Right>
+inoremap <C-j> <Down>
+inoremap <C-k> <Up>
+
+" =========================================================
+" NORMAL MODE - EDITOR TAB / BUFFER-LIKE NAVIGATION
+" =========================================================
+" IntelliJ editor tabs are the closest equivalent to Neovim buffers.
+
+nmap <S-h> <Action>(PreviousTab)
+nmap <S-l> <Action>(NextTab)
+
+" NvChad file and buffer pickers, using the IDE's built-in search.
+nmap <leader>ff <Action>(GotoFile)
+nmap <leader>fw <Action>(FindInPath)
+nmap <leader>fb <Action>(Switcher)
+nmap <leader>fo <Action>(RecentFiles)
+nmap <leader>fz <Action>(Find)
+
+" =========================================================
+" SPLITS
+" =========================================================
+
+nmap <leader>v <Action>(SplitVertically)
+nmap <leader>s <Action>(SplitHorizontally)
+
+" Move between editor splits.
+" These should feel very close to your Neovim split navigation.
+nnoremap <leader>h <C-w>h
+nnoremap <leader>j <C-w>j
+nnoremap <leader>k <C-w>k
+nnoremap <leader>l <C-w>l
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+" Optional: maximize current split
+nmap <leader>m <Action>(MaximizeEditorInSplit)
+
+" Optional: stretch split directionally.
+" Not exactly the same as :resize +/-4, but useful in IntelliJ.
+nmap <Up> <Action>(StretchSplitToTop)
+nmap <Down> <Action>(StretchSplitToBottom)
+nmap <Left> <Action>(StretchSplitToLeft)
+nmap <Right> <Action>(StretchSplitToRight)
+
+
+" =========================================================
+" FILE / EDITOR ACTIONS
+" =========================================================
+
+" Save all files
+nmap <leader>ww <Action>(SaveAll)
+nnoremap <C-s> :write<CR>
+
+" Close current editor tab / content
+nmap <leader>qq <Action>(CloseContent)
+
+" Focus/select current file in Project view
+nmap <leader>e <Action>(SelectInProjectView)
+nmap <C-n> <Action>(ActivateProjectToolWindow)
+
+" Show line-by-line Git blame in the IDE.
+nmap <leader>gb <Action>(Annotate)
+
+" Toggle line numbers (the rename mapping below takes <leader>rn).
+nnoremap <leader>n :set number!<CR>
+
+" Copy reference.
+" This is the closest IntelliJ equivalent to copying file:line info.
+" It is not exactly your Neovim file:line:column function.
+nmap <leader>cp <Action>(CopyReference)
+vmap <leader>cp <Action>(CopyReference)
+
+
+" =========================================================
+" SCROLLING
+" =========================================================
+
+nnoremap <C-u> <C-u>zz
+nnoremap <C-d> <C-d>zz
+nnoremap <C-o> <C-o>zz
+nnoremap <C-i> <C-i>zz
+nnoremap <Esc> :nohlsearch<CR>
+
+nnoremap zl 15zl
+nnoremap zh 15zh
+
+
+" =========================================================
+" CODE ACTIONS / JAVA IDE FEATURES
+" =========================================================
+
+" IntelliJ equivalent of code action / quick fix
+nmap <leader>ca <Action>(ShowIntentionActions)
+vmap <leader>ca <Action>(ShowIntentionActions)
+
+" Definitions, usages, type information and symbol navigation.
+nmap gd <Action>(GotoDeclaration)
+nmap gp <Action>(QuickImplementations)
+nmap gr <Action>(FindUsages)
+nmap gy <Action>(GotoTypeDeclaration)
+nmap K <Action>(ShowHoverInfo)
+nmap <leader>rn <Action>(RenameElement)
+nmap <leader>ol <Action>(FileStructurePopup)
+
+" Format document / selection
+nmap <leader>p <Action>(ReformatCode)
+nmap <leader>fm <Action>(ReformatCode)
+vmap <leader>fm <Action>(ReformatCode)
+
+" Optional: optimize imports, useful for Java
+nmap <leader>oi <Action>(OptimizeImports)
+
+" Show diagnostic / error description
+nmap gl <Action>(ShowErrorDescription)
+
+" Jump between errors / warnings
+nmap [d <Action>(GotoPreviousError)
+nmap ]d <Action>(GotoNextError)
+
+" NvChad's comment shortcut, using the IDE's line-comment action.
+nmap <leader>/ <Action>(CommentByLineComment)
+vmap <leader>/ <Action>(CommentByLineComment)
+
+" Debugger shortcuts with direct IDE equivalents.
+nmap <leader>db <Action>(ToggleLineBreakpoint)
+nmap <leader>dc <Action>(Resume)
+nmap <leader>do <Action>(StepOver)
+nmap <leader>di <Action>(StepInto)
+nmap <leader>dO <Action>(StepOut)
+nmap <leader>dt <Action>(Stop)
+
+
+" =========================================================
+" FOLDING
+" =========================================================
+
+nmap <leader>, <Action>(CollapseAllRegions)
+nmap <leader>. <Action>(ExpandAllRegions)
+
+
+" =========================================================
+" VISUAL MODE
+" =========================================================
+
+" Stay in visual mode while indenting
+vnoremap < <gv
+vnoremap > >gv
+
+" Move selected lines up/down.
+" If this behaves weirdly in IntelliJ, use the JetBrains actions below instead.
+vnoremap J :m '>+1<CR>gv=gv
+vnoremap K :m '<-2<CR>gv=gv
+
+" Alternative IntelliJ-native move line mappings:
+" vmap J <Action>(MoveLineDown)
+" vmap K <Action>(MoveLineUp)
+
+" Toggle line comment on selection
+vmap <leader>c <Action>(CommentByLineComment)
+
+" Void paste: paste over selection without replacing your yank register
+xnoremap <leader>p "_dP
+
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+
+set scrolloff=12
+set sidescrolloff=10
+set sidescroll=10
+set nowrap
+set guicursor=n-v-c-sm:block,i-ci-ve:block,r-cr-o:hor20
+set ideawrite=file
+
+set relativenumber
+set number
