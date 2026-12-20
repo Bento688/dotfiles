@@ -1,0 +1,3 @@
+if [ -r "$HOME/Library/Application Support/org.dfinity.dfx/env" ]; then
+  . "$HOME/Library/Application Support/org.dfinity.dfx/env"
+fi

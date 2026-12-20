@@ -9,7 +9,7 @@
 #        https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 #      ...then run the `brew shellenv` lines it prints.
 #   2. chezmoi:   brew install chezmoi
-#   3. An SSH key added to GitHub (this repo is private).
+#   3. An SSH key added to GitHub for the SSH clone below.
 #   4. chezmoi init --ssh --apply Bento688
 #
 # Then:  bash ~/.local/share/chezmoi/bootstrap.sh

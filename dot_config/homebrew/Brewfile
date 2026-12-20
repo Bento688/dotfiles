@@ -1,11 +1,13 @@
-tap "anomalyco/tap"
-tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
+tap "anomalyco/tap", trusted: { formulae: ["opencode-v2"] }
+tap "confusedg33k/tap", "https://github.com/ConfusedG33K/homebrew-tap"
 tap "d12frosted/emacs-plus", trusted: true
 tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae", trusted: true
 tap "jesseduffield/lazydocker"
 tap "nikitabobko/tap"
 tap "oven-sh/bun"
-tap "phospho-app/phosphobot"
+tap "qu8n/tap"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
 # Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
 # Cross-platform make
@@ -14,14 +16,22 @@ brew "cmake"
 brew "cowsay"
 # TIFF library and utilities
 brew "libtiff"
+# Tool for exploring each layer in a docker image
+brew "dive"
+# Select default apps for documents and URL schemes on macOS
+brew "duti"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
+# Command-line fuzzy finder written in Go
+brew "fzf"
 # GNU compiler collection
 brew "gcc"
 # Interact with Google Gemini AI models from the command-line
 brew "gemini-cli"
+# GitHub command-line tool
+brew "gh"
 # Common components for zathura
 brew "girara"
 # Distributed revision control system
@@ -44,8 +54,6 @@ brew "jenv"
 brew "jq"
 # Simple terminal UI for git commands
 brew "lazygit"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.14"
 # Sudoless performance monitoring for Apple Silicon processors
 brew "macmon"
 # Utility for directing compilation
@@ -60,6 +68,8 @@ brew "meson"
 brew "mole"
 # Open source relational database management system
 brew "mysql-client"
+# Incremental parsing library
+brew "tree-sitter"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # HTTP(S) server and reverse proxy, and IMAP/POP3 proxy server
@@ -78,20 +88,24 @@ brew "postgresql@17"
 brew "protobuf"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.10"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.14"
 # Ultra-fast CSV data-wrangling toolkit
 brew "qsv"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Safe, concurrent, practical language
 brew "rust"
+# Smart session manager for the terminal
+brew "sesh"
+# Command-line interface for Spotify on a Mac
+brew "shpotify"
 # SMART hard drive monitoring
 brew "smartmontools"
 # Stress test a computer system in various selectable ways
 brew "stress-ng"
 # Terminal multiplexer
 brew "tmux"
-# Incremental parsing library
-brew "tree-sitter"
 # Extraction utility for .zip compressed archives
 brew "unzip"
 # Extremely fast Python package installer and resolver, written in Rust
@@ -100,12 +114,14 @@ brew "uv"
 brew "wget"
 # Network analyzer and capture tool - without graphical user interface
 brew "wireshark"
+# Linter for YAML files
+brew "yamllint"
 # Feature-rich command-line audio/video downloader
 brew "yt-dlp"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
 # Better and friendly vi(vim) mode plugin for ZSH
 brew "zsh-vi-mode"
-# The AI coding agent built for the terminal.
-brew "anomalyco/tap/opencode", trusted: true
 # GNU Emacs text editor
 brew "d12frosted/emacs-plus/emacs-plus@31"
 # A window border system for macOS
@@ -124,6 +140,9 @@ cask "codex"
 cask "docker-desktop"
 # Developer platform
 cask "dotnet-sdk"
+# IBM Plex Mono patched with Nerd Fonts developer icons
+cask "font-blex-mono-nerd-font"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
@@ -139,6 +158,8 @@ cask "opencode-desktop"
 cask "racket"
 # MySQL/MariaDB database management
 cask "sequel-ace"
+# GPU-rendered file manager
+cask "confusedg33k/tap/shuffle", trusted: true
 # JDK from the Eclipse Foundation (Adoptium)
 cask "temurin@21"
 # JDK from the Eclipse Foundation (Adoptium)

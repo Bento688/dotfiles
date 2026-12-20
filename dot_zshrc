@@ -17,6 +17,10 @@ plugins=(
 
 source "$ZSH/oh-my-zsh.sh"
 
+if command -v zoxide >/dev/null; then
+  eval "$(zoxide init zsh)"
+fi
+
 
 # =========================================================
 # Prompt
@@ -232,20 +236,16 @@ opencode() {
     return
   fi
 
-  if [[ -f .env ]]; then
-    echo "Loading local environment variables from .env..."
-    export $(grep -v '^#' .env | xargs)
-  fi
+  (
+    if [[ -f .env ]]; then
+      echo "Loading local environment variables from .env..."
+      set -a
+      source ./.env || exit $?
+      set +a
+    fi
 
-  local port=4096
-
-  while lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; do
-    ((port++))
-  done
-
-  echo "Starting OpenCode on port $port"
-
-  command opencode --port "$port"
+    command opencode
+  )
 }
 
 alias oc=opencode
@@ -285,11 +285,12 @@ eval "$(jenv init -)"
 fdf() {
   local selected
   selected=$(
-    rg --line-number --no-heading --color=always --smart-case "${*:-}" |
+    rg --line-number --no-heading --color=always --smart-case --hidden --glob '!.git/' "${*:-}" |
       fzf --ansi \
           --delimiter : \
           --preview 'bat --style=numbers --color=always --highlight-line {2} {1} 2>/dev/null || cat {1}' \
-          --preview-window '+{2}/2'
+          --preview-window '+{2}/2' \
+          --bind "focus:transform-preview-label:printf ' %s ' {1}"
   )
   if [[ -n "$selected" ]]; then
     local file="${selected%%:*}"
@@ -298,3 +299,5 @@ fdf() {
     ${EDITOR:-nvim} "+${line}" "$file"
   fi
 }
+
+export BAT_THEME="ansi"
