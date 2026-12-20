@@ -21,9 +21,10 @@ mouse-hide-while-typing = true
 
 # === FONT ENGINE ===
 # font-family = "MesloLGSDZ Nerd Font Mono"
-font-family = "JetBrainsMono Nerd Font Mono"
+# font-family = "JetBrainsMono Nerd Font Mono"
+font-family = "BlexMono Nerd Font Mono"
 # font-style = SemiBold
-# font-style = Medium
+font-style = Medium
 font-thicken = true
 font-size = 18
 
