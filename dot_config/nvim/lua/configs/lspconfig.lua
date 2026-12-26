@@ -59,6 +59,16 @@ vim.lsp.config("intelephense", {
   },
 })
 
+vim.lsp.config("marksman", {
+  root_dir = function(bufnr, on_dir)
+    if vim.startswith(vim.api.nvim_buf_get_name(bufnr), "diffview://") then
+      return
+    end
+
+    on_dir(vim.fs.root(bufnr, vim.lsp.config.marksman.root_markers))
+  end,
+})
+
 -- Enable servers
 vim.lsp.enable {
   "lua_ls",

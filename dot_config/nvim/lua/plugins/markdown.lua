@@ -141,6 +141,20 @@ return {
       overrides = {
         buflisted = {
           [false] = {
+            win_options = {
+              linebreak = {
+                default = true,
+                rendered = true,
+              },
+              showbreak = {
+                default = "",
+                rendered = "",
+              },
+              breakindentopt = {
+                default = "",
+                rendered = "list:-1",
+              },
+            },
             code = {
               language_icon = false,
               left_pad = 0,
