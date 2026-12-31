@@ -1,0 +1,25 @@
+[appearance]
+theme_mode = "dark"
+font_family = "BlexMono Nerd Font"
+
+[appearance.palette]
+primary = "#a7c080"
+on_primary = "#1e2326"
+secondary = "#7fbbb3"
+on_secondary = "#1e2326"
+tertiary = "#dbbc7f"
+on_tertiary = "#1e2326"
+error = "#e67e80"
+on_error = "#1e2326"
+surface = "#1e2326"
+on_surface = "#d3c6aa"
+surface_variant = "#2e383c"
+on_surface_variant = "#9da9a0"
+outline = "#414b50"
+shadow = "#1e2326"
+hover = "#374145"
+on_hover = "#d3c6aa"
+
+[appearance.wallpaper]
+path = "/var/lib/noctalia-greeter/wallpaper.jpg"
+fill_mode = "crop"

@@ -143,6 +143,9 @@ end)
 
 ------------------------------------------------------------------ macOS keys
 hl.bind("SUPER + Space", hl.dsp.exec_cmd(noctalia .. "panel-toggle launcher"))
+-- Search the open windows by name, like AltTab
+hl.bind(mod .. " + Space", hl.dsp.exec_cmd(noctalia .. "panel-toggle launcher '/win '"))
+hl.bind(mod .. " + P", hl.dsp.exec_cmd(noctalia .. "panel-toggle control-center"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + Tab", hl.dsp.exec_cmd(noctalia .. "window-switcher hold"))
 hl.bind("SUPER + SHIFT + Tab", hl.dsp.exec_cmd(noctalia .. "window-switcher hold reverse"))
