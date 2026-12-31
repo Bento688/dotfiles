@@ -134,7 +134,7 @@ hl.define_submap("service", "reset", function()
         local active = hl.get_active_window()
         if not active then return end
         for _, w in ipairs(hl.get_windows()) do
-            if w.address ~= active.address and w.workspace and active.workspace and w.workspace.id == active.workspace.id then
+            if w.address ~= active.address and w.workspace and active.workspace and w.workspace.name == active.workspace.name then
                 hl.dispatch(hl.dsp.window.close({ window = w }))
             end
         end
@@ -145,6 +145,8 @@ end)
 hl.bind("SUPER + Space", hl.dsp.exec_cmd(noctalia .. "panel-toggle launcher"))
 -- Search the open windows by name, like AltTab
 hl.bind(mod .. " + Space", hl.dsp.exec_cmd(noctalia .. "panel-toggle launcher '/win '"))
+-- The same list, but Enter closes the window
+hl.bind(mod .. " + SHIFT + Space", hl.dsp.exec_cmd("~/.config/hypr/close-window.sh"))
 hl.bind(mod .. " + P", hl.dsp.exec_cmd(noctalia .. "panel-toggle control-center"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + Tab", hl.dsp.exec_cmd(noctalia .. "window-switcher hold"))

@@ -14,7 +14,7 @@ PACKAGES=(
   hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk noctalia ghostty keyd
   noctalia-greeter plymouth
   ttf-ibmplex-mono-nerd adw-gtk-theme papirus-icon-theme capitaine-cursors
-  grim wl-clipboard qt6-wayland qt5-wayland playerctl
+  grim wl-clipboard jq qt6-wayland qt5-wayland playerctl
   zsh zsh-autosuggestions zsh-syntax-highlighting zoxide fzf bat ripgrep fd lazygit
   neovim tmux tree-sitter-cli imagemagick base-devel unzip wget python-pip nodejs npm go
   lua-language-server bash-language-server pyright typescript-language-server gopls
