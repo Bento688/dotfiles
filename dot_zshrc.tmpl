@@ -9,9 +9,9 @@ ZSH_THEME=""
 
 plugins=(
   git
-  zsh-autosuggestions
+{{ if eq .chezmoi.os "darwin" }}  zsh-autosuggestions
   zsh-syntax-highlighting
-  web-search
+{{ end }}  web-search
   # vi-mode
 )
 
@@ -20,7 +20,9 @@ source "$ZSH/oh-my-zsh.sh"
 if command -v zoxide >/dev/null; then
   eval "$(zoxide init zsh)"
 fi
-
+{{ if eq .chezmoi.os "linux" -}}
+source <(fzf --zsh)
+{{ end }}
 
 # =========================================================
 # Prompt
@@ -80,6 +82,7 @@ setopt PROMPT_SUBST
 PROMPT='%F{blue}%~%f${vcs_info_msg_0_}
 ❯ '
 
+{{ if eq .chezmoi.os "darwin" -}}
 # =========================================================
 # Conda
 # =========================================================
@@ -112,11 +115,13 @@ if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then
 fi
 
 
+{{ end -}}
 # =========================================================
 # PATH
 # =========================================================
 
 export PATH="$HOME/.local/bin:$PATH"
+{{ if eq .chezmoi.os "darwin" -}}
 export PATH="$PATH:/Applications/Postgres.app/Contents/Versions/latest/bin"
 export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 
@@ -125,6 +130,11 @@ export PATH=$PATH:/usr/local/go/bin
 export PATH=$PATH:$(go env GOPATH)/bin
 
 
+{{ else -}}
+export PATH="$HOME/go/bin:$PATH"
+
+
+{{ end -}}
 # =========================================================
 # Editor / aliases
 # =========================================================
@@ -132,14 +142,17 @@ export PATH=$PATH:$(go env GOPATH)/bin
 alias vim=nvim
 alias lg=lazygit
 
+{{ if eq .chezmoi.os "darwin" -}}
 alias initday="$HOME/Documents/Codes/Python/python-scripts/automatic-notes-init/main.py"
 alias nd='cd "$HOME/Developer/lndata/md-notes/carbon64" && goinitday && vim'
 
 alias ldd='cd "$HOME/Developer/lndata/carbon64"'
 alias cdc='cd $HOME/Documents/Codes'
+{{ end -}}
 alias configs='cd $HOME/.config'
 
 
+{{ if eq .chezmoi.os "darwin" -}}
 # =========================================================
 # CS50
 # =========================================================
@@ -256,6 +269,13 @@ alias oc=opencode
 
 alias emacs="open -a /Applications/Emacs.app"
 
+{{ else -}}
+# Same names as on macOS
+alias pbcopy=wl-copy
+alias pbpaste='wl-paste --no-newline'
+alias open=xdg-open
+
+{{ end -}}
 # =========================================================
 # ZSH Vim Mode
 # =========================================================
@@ -263,8 +283,13 @@ alias emacs="open -a /Applications/Emacs.app"
 # bindkey -v
 # export KEYTIMEOUT=1
 
+{{ if eq .chezmoi.os "darwin" -}}
 export EDITOR="/opt/homebrew/bin/nvim"
 export VISUAL="/opt/homebrew/bin/nvim"
+{{ else -}}
+export EDITOR=nvim
+export VISUAL=nvim
+{{ end -}}
 export MANPAGER="nvim --clean +Man!"
 
 # Edit the current command line in Neovim using ZLE
@@ -272,12 +297,14 @@ autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '^x^e' edit-command-line
 
+{{ if eq .chezmoi.os "darwin" -}}
 # jenv - per-project JDK selection (added 2026-10-09)
 # Reads a .java-version file from the current directory upward.
 # The `export` plugin is what makes JAVA_HOME follow jenv, which Maven needs.
 export PATH="$HOME/.jenv/bin:$PATH"
 eval "$(jenv init -)"
 
+{{ end -}}
 # =========================================================
 # FDF (fuzzy finding for termnal)
 # =========================================================
@@ -301,3 +328,8 @@ fdf() {
 }
 
 export BAT_THEME="ansi"
+{{ if eq .chezmoi.os "linux" }}
+# Plugins from pacman. Syntax highlighting must be last.
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+{{ end -}}

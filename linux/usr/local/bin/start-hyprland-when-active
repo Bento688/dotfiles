@@ -1,0 +1,9 @@
+#!/bin/sh
+# LightDM starts Wayland sessions before they are active on the seat. Hyprland then
+# cannot open the input devices, and it does not retry. Wait (max 10 s) for the seat.
+i=0
+while [ $i -lt 100 ] && [ "$(loginctl show-session "$XDG_SESSION_ID" -p Active --value)" != yes ]; do
+  sleep 0.1; i=$((i + 1))
+done
+echo "seat active after $i checks" | systemd-cat -t start-hyprland-when-active
+exec /usr/bin/start-hyprland

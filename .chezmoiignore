@@ -1,1 +1,28 @@
 bootstrap.sh
+linux
+{{ if eq .chezmoi.os "linux" }}
+# macOS only, or for apps that the Linux laptop does not have
+.config/aerospace
+.config/borders
+.config/doom
+.config/homebrew
+.config/karabiner
+.config/lazydocker
+.config/linearmouse
+.config/rex
+.config/zed
+.local
+.ideavimrc
+.profile
+.sqliterc
+.zprofile
+Library
+# Needs an SSH key for GitHub on the laptop first (it sends https URLs to SSH)
+.gitconfig
+.gitignore_global
+{{ else }}
+# Linux only
+.config/ghostty/linux.conf
+.config/hypr
+.config/noctalia
+{{ end }}

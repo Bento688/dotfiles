@@ -1,0 +1,14 @@
+#!/bin/bash
+# Set what the Cmd key sends. Hyprland calls this when the focus changes.
+#   terminal: Cmd+letter = Super+letter, so Ctrl stays free for the shell
+#   normal:   Cmd+letter = Ctrl+letter
+case "$1" in
+  normal) exec /usr/bin/keyd bind reset ;;
+  terminal)
+    b=()
+    for k in a b c d e f g h i j k l m n o p r s t u v w x y z 0 1 2 3 4 5 6 7 8 9 - = , enter; do
+      b+=("cmd.$k = M-$k")
+    done
+    exec /usr/bin/keyd bind reset "${b[@]}" "cmd.backspace = C-u" "alt.backspace = A-backspace" ;;
+  *) echo "usage: cmd-mode normal|terminal" >&2; exit 2 ;;
+esac

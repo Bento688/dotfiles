@@ -1,0 +1,69 @@
+[accessibility]
+ui_scale = 1.1
+font_scale = 1.05
+
+[shell]
+font_family = "BlexMono Nerd Font"
+polkit_agent = true
+setup_wizard_enabled = false
+
+[shell.launcher]
+layout = "simple"
+categories = false
+fetch_exchange_rates = false
+
+[theme]
+mode = "dark"
+source = "custom"
+custom_palette = "Everforest-Dark-Hard"
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["gtk3", "gtk4"]
+enable_community_templates = false
+
+[wallpaper]
+directory = "~/Pictures/Wallpapers"
+transition = ["fade"]
+
+[wallpaper.default]
+path = "~/Pictures/Wallpapers/airplane-track-dark-119015-3840x2160.jpg"
+
+[bar.main]
+position = "top"
+thickness = 40
+margin_ends = 10
+margin_edge = 8
+radius = 14
+background_opacity = 0.92
+start = ["launcher", "workspaces", "active_window"]
+center = ["clock"]
+end = ["media", "tray", "network", "bluetooth", "volume", "battery", "notifications", "control-center"]
+
+[widget.clock]
+format = "{:%a %d %b  %H:%M}"
+
+[idle.behavior.lock]
+timeout = 600
+action = "lock"
+enabled = true
+
+[idle.behavior.screen-off]
+timeout = 660
+action = "screen_off"
+enabled = true
+
+[widget.media]
+hide_when_no_media = true
+
+[widget.workspaces]
+label_source = "name"
+max_label_chars = 1
+occupied_color = "secondary"
+empty_color = "surface_container"
+
+[widget.network]
+show_label = false
+
+[widget.active_window]
+max_length = 200

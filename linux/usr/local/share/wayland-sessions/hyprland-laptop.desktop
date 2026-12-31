@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Hyprland
+Comment=Hyprland, started after the seat is active
+Exec=/usr/local/bin/start-hyprland-when-active
+Type=Application
+DesktopNames=Hyprland
